@@ -1,4 +1,4 @@
-## Inheritance
+# Inheritance
 Inheritance (pewarisan) merupakan salah satu konsep dalam Pemrograman Berorientasi Objek (PBO) yang memungkinkan suatu class mewarisi atribut dan method dari class lain. Dengan Inheritance, class baru dapat menggunakan fungsi atau data yang sudah tersedia pada class induk tanpa harus menuliskannya kembali.
 
 Dalam Java, Inheritance menggunakan keyword `extends` untuk menghubungkan class anak dengan class induk. Class yang diwarisi disebut parent class atau superclass, sedangkan class yang menerima pewarisan disebut child class atau subclass.
