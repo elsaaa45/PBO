@@ -28,5 +28,5 @@ Dengan cara tersebut, program `pemesanan_makanan` tidak mengakses atribut `namaM
 5. Data harga digunakan untuk menghitung total pesanan, diskon, dan total pembayaran.
 6. Data pesanan ditampilkan kepada pelanggan.
 
-### 4. Kesimpulan
+### Kesimpulan
 Penerapan Encapsulation pada Sistem Pemesanan Makanan Restoran dilakukan dengan menyimpan atribut `namaMenu` dan `harga` sebagai private serta menggunakan getter dan setter untuk mengakses dan mengubah data. Dengan konsep ini, data menu menjadi lebih terkontrol karena tidak dapat diakses secara langsung dari luar class. Selain itu, validasi pada setter membantu mencegah perubahan data yang tidak sesuai, sehingga program menjadi lebih terstruktur dan mudah dikelola.
