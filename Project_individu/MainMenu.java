@@ -1,4 +1,4 @@
-package Pertemuan9;
+package Project_individu;
 import java.util.Scanner;
 
 public class MainMenu{
