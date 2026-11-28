@@ -1,4 +1,4 @@
-## Implementasi Encapsulation di Project
+# Implementasi Encapsulation di Project
 
 Pada studi kasus Sistem Pemesanan Makanan Restoran, konsep Encapsulation diterapkan pada class `main_menu` untuk menyimpan dan mengelola data menu makanan dan minuman. Data yang digunakan berupa `namaMenu` dan `harga` dibuat dengan access modifier `private`, sehingga tidak dapat diakses atau diubah secara langsung dari luar class.
 
