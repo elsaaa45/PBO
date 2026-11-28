@@ -3,7 +3,7 @@ Encapsulation merupakan salah satu konsep dalam Pemrograman Berorientasi Objek (
 
 Dalam Java, Encapsulation biasanya diterapkan dengan menggunakan access modifier `private` pada atribut serta method `getter` dan `setter` untuk mengakses atau mengubah nilai atribut.
 ### 1. Private
-`private` digunakan untuk membatasi akses terhadap atribut agar hanya dapat diakses secara langsung di dalam class yang sama.
+private digunakan untuk membatasi akses terhadap atribut agar hanya dapat diakses secara langsung di dalam class yang sama.
 
 ### 2. Getter
 Getter merupakan method yang digunakan untuk mengambil atau membaca nilai dari atribut yang bersifat private.
