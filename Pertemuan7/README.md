@@ -1,4 +1,4 @@
-## Memory Management
+# Memory Management
 Memory Management (manajemen memori) merupakan proses pengelolaan memori yang digunakan oleh program ketika dijalankan. Dalam Java, memory management berfungsi untuk mengatur penyimpanan data, objek, dan variabel selama program berjalan, serta membantu menghapus data yang sudah tidak digunakan.
 
 Java memiliki pengelolaan memori otomatis melalui Garbage Collector (GC), sehingga kita tidak perlu menghapus objek dari memori secara manual seperti pada beberapa bahasa pemrograman lainnya.
