@@ -1,5 +1,4 @@
-## Inheritance in Case Study
-
+# Implementasi Inheritance di Project
 Pada studi kasus Sistem Pemesanan Restoran, konsep Inheritance (pewarisan) diterapkan untuk menghubungkan class `Makanan` dan `Minuman` dengan class `MainMenu` sebagai parent class. Tujuan penerapan Inheritance adalah agar class `Makanan` dan `Minuman` dapat menggunakan atribut serta method yang telah tersedia pada class `MainMenu`, sehingga tidak perlu membuat ulang fungsi yang sama.
 
 Class `MainMenu` berperan sebagai parent class yang menyediakan data dasar berupa nama menu dan harga, sedangkan class `Makanan` dan `Minuman` berperan sebagai child class yang memiliki atribut tambahan sesuai jenis menu masing-masing.
