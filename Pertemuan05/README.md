@@ -1,4 +1,4 @@
-## Encapsulation
+# Encapsulation
 Encapsulation merupakan salah satu konsep dalam Pemrograman Berorientasi Objek (PBO) yang digunakan untuk melindungi data dalam suatu class agar tidak dapat diakses atau diubah secara langsung dari luar class. Konsep ini dilakukan dengan membatasi akses terhadap atribut dan menyediakan method tertentu untuk mengakses atau mengubah data tersebut.
 
 Dalam Java, Encapsulation biasanya diterapkan dengan menggunakan access modifier `private` pada atribut serta method `getter` dan `setter` untuk mengakses atau mengubah nilai atribut.
