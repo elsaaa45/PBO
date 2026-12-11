@@ -11,7 +11,6 @@ Exception Handling merupakan salah satu konsep penting dalam PBO yang memungkink
 7. [Soal 4 – Penggunaan throw dan throws](#soal-4--penggunaan-throw-dan-throws)
 8. [Soal 5 – Multi-catch + Loop + finally](#soal-5--multi-catch--loop--finally)
 9. [Kesimpulan](#kesimpulan)
-10. [Cara Menjalankan](#cara-menjalankan)
 ---
 
 # Ringkasan Kegiatan
@@ -291,17 +290,3 @@ Setelah keluar dari loop, `sc.close()` menutup `Scanner` dan program selesai.
 3. Urutan `catch` harus dari yang paling spesifik ke yang paling umum.
 4. Saat membaca input dengan `Scanner`, input yang salah harus dibuang dengan `nextLine()` agar tidak terjadi infinite loop.
 5. `throw` digunakan untuk melempar exception, sedangkan `throws` untuk mendeklarasikan bahwa method dapat melempar exception (wajib untuk *checked exception*).
-
-## Cara Menjalankan
-
-Pastikan JDK sudah terpasang, lalu dari folder induk `Pertemuan11`:
-
-```bash
-# Kompilasi
-javac Pertemuan11/soal1.java
-
-# Menjalankan
-java Pertemuan11.soal1
-```
-
-Ganti `soal1` dengan `soal3`, `soal4`, atau `soal5` untuk program lainnya. Program juga dapat dijalankan langsung melalui tombol **Run** di VS Code.
