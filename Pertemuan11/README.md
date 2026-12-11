@@ -1,8 +1,8 @@
-# Laporan Praktikum Exception Handling (Java)
-
-## Daftar Isi
-
-1. [Deskripsi Singkat](#deskripsi-singkat)
+# Pertemuan 11 — Exception Handling
+Exception Handling merupakan salah satu konsep penting dalam PBO yang memungkinkan program tetap berjalan dengan baik ketika terjadi kesalahan saat program dijalankan (runtime), misalnya pembagian dengan nol, akses indeks array di luar batas, atau input yang tidak sesuai format. Dalam Java, Exception Handling diterapkan menggunakan blok try, catch, dan finally, serta perintah throw dan throws. Blok try berisi kode yang berpotensi menimbulkan kesalahan, blok catch menangani kesalahan tersebut, dan blok finally selalu dijalankan baik terjadi exception maupun tidak. Dengan Exception Handling, program menjadi lebih aman, stabil, dan memberikan pesan kesalahan yang jelas kepada pengguna.
+  
+# Daftar Isi
+1. [Ringkasan Kegiatan](#ringkasan-kegiatan)
 2. [Konsep Dasar](#konsep-dasar)
 3. [Struktur Proyek](#struktur-proyek)
 4. [Soal 1 – Tebak Output (try, catch, finally)](#soal-1--tebak-output-try-catch-finally)
@@ -11,15 +11,13 @@
 7. [Soal 4 – Penggunaan throw dan throws](#soal-4--penggunaan-throw-dan-throws)
 8. [Soal 5 – Multi-catch + Loop + finally](#soal-5--multi-catch--loop--finally)
 9. [Kesimpulan](#kesimpulan)
-
+10. [Cara Menjalankan](#cara-menjalankan)
 ---
 
-## Deskripsi Singkat
+# Ringkasan Kegiatan
+Repositori ini berisi jawaban dan penjelasan dari praktikum **Exception Handling** pada bahasa pemrograman Java. Praktikum terdiri dari lima soal yang mencakup penggunaan `try`, `catch`, `finally`, `throw`, `throws`, identifikasi jenis exception, debugging, serta penanganan beberapa exception sekaligus di dalam loop.
 
-Repositori ini berisi kode program dan penjelasan dari praktikum **Exception Handling** pada bahasa pemrograman Java. Praktikum terdiri dari lima soal yang mencakup penggunaan `try`, `catch`, `finally`, `throw`, `throws`, identifikasi jenis exception, debugging, serta penanganan beberapa exception sekaligus di dalam loop.
-
-## Konsep Dasar
-
+# Konsep Dasar
 | Konsep | Penjelasan |
 |---|---|
 | `try` | Blok berisi kode yang berpotensi menimbulkan exception. |
@@ -32,8 +30,7 @@ Repositori ini berisi kode program dan penjelasan dari praktikum **Exception Han
 
 **Aturan urutan `catch`:** exception yang lebih **spesifik** harus ditulis **di atas**, exception yang lebih **umum** (misalnya `Exception`) di **bawah**.
 
-## Struktur File
-
+# Struktur Proyek
 ```
 PBO/
 └── Pertemuan11/
@@ -43,30 +40,10 @@ PBO/
     └── soal5.java
 ```
 > Soal 2 hanya berupa identifikasi exception, sehingga tidak memiliki file program tersendiri.
-
 ---
 
 ## Soal 1 – Tebak Output (try, catch, finally)
-```java
-public class Soal1 {
-    public static void main(String[] args) {
-        int[] angka = {10, 20, 30};
-        try {
-            System.out.println("A");
-            System.out.println(angka[3]);
-            System.out.println("B");
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("C");
-        } finally {
-            System.out.println("D");
-        }
-        System.out.println("E");
-    }
-}
-```
-
-### Jawaban
-
+### Source Kode
 ```java
 package Pertemuan11;
 
@@ -88,7 +65,6 @@ public class soal1 {
 ```
 
 ### Output
-
 ```
 A
 C
@@ -96,10 +72,8 @@ D
 E
 ```
 
-### Penjelasan
-
+### Penjelasan:
 Baris `"B"` **tidak tercetak**, karena:
-
 1. `System.out.println("A")` dijalankan normal, sehingga tercetak `A`.
 2. `angka[3]` mengakses indeks ke-3, padahal array hanya memiliki indeks 0, 1, dan 2 (panjang 3). Hal ini memicu `ArrayIndexOutOfBoundsException`.
 3. Begitu exception dilempar, eksekusi di dalam blok `try` langsung berhenti dan melompat ke blok `catch` yang cocok. Karena itu, `println("B")` tidak pernah dieksekusi.
@@ -110,44 +84,21 @@ Baris `"B"` **tidak tercetak**, karena:
 ---
 
 ## Soal 2 – Identifikasi Jenis Exception
-Sebutkan nama class Exception di Java yang akan muncul pada masing-masing potongan kode berikut:
-
+### Penjelasan:
 1. `int hasil = 15 / 0;`
+   **`ArithmeticException`** (pesan: `/ by zero`). Pembagian bilangan bulat dengan nol tidak didefinisikan di Java.
+
 2. `String nama = null; System.out.println(nama.length());`
+   **`NullPointerException`**. Variabel `nama` tidak menunjuk ke objek apa pun, sehingga memanggil method `length()` padanya gagal.
+
 3. `int nilai = Integer.parseInt("sepuluh");`
+   **`NumberFormatException`**. String `"sepuluh"` tidak bisa dikonversi menjadi angka. Class ini merupakan turunan dari `IllegalArgumentException`.
+
 4. `int[] data = {1, 2}; System.out.println(data[5]);`
-
-### Jawaban
-
-| No | Kode | Exception | Penjelasan |
-|---|---|---|---|
-| 1 | `int hasil = 15 / 0;` | `ArithmeticException` | Pesan: `/ by zero`. Pembagian bilangan bulat dengan nol tidak didefinisikan di Java. |
-| 2 | `String nama = null;`<br>`System.out.println(nama.length());` | `NullPointerException` | Variabel `nama` tidak menunjuk ke objek apa pun, sehingga pemanggilan `length()` gagal. |
-| 3 | `int nilai = Integer.parseInt("sepuluh");` | `NumberFormatException` | String `"sepuluh"` tidak dapat dikonversi menjadi angka. Class ini turunan dari `IllegalArgumentException`. |
-| 4 | `int[] data = {1, 2};`<br>`System.out.println(data[5]);` | `ArrayIndexOutOfBoundsException` | Array hanya memiliki indeks 0 dan 1, sedangkan kode mengakses indeks 5. |
-
----
-
+   **`ArrayIndexOutOfBoundsException`**. Array hanya memiliki indeks 0 dan 1, sedangkan kode mengakses indeks 5.
+   
 ## Soal 3 – Cari dan Perbaiki Bug (Debugging)
-Kode di bawah ini bermaksud meminta input umur berupa angka secara berulang sampai valid. Namun terdapat 2 kesalahan pada kode tersebut. Temukan keduanya, jelaskan penyebabnya, lalu tulis versi perbaikannya.
-```java
-Scanner sc = new Scanner(System.in);
-while (true) {
-    try {
-        System.out.print("Masukkan umur: ");
-        int umur = sc.nextInt();
-        System.out.println("Umur: " + umur);
-        break;
-    } catch (Exception e) {
-        System.out.println("Terjadi error lain.");
-    } catch (InputMismatchException e) {
-        System.out.println("Harus berupa angka!");
-    }
-}
-```java
-
-
-### Kode (setelah diperbaiki)
+### Source Code
 
 ```java
 package Pertemuan11;
@@ -186,7 +137,8 @@ Masukkan umur: 20
 Umur: 20
 ```
 
-### Bug yang ditemukan
+### Penjelasan:
+Terdapat 2 Bug yang ditemukan, yaitu:
 
 **1. Urutan `catch` salah (compile error)**
 `InputMismatchException` adalah turunan dari `Exception`. Jika `catch (Exception e)` ditaruh lebih dulu, ia sudah menangkap semua jenis exception sehingga `catch (InputMismatchException e)` di bawahnya tidak pernah tercapai. Java menolaknya saat kompilasi dengan pesan *"exception InputMismatchException has already been caught"*.
@@ -196,12 +148,9 @@ Umur: 20
 Saat `sc.nextInt()` gagal karena input bukan angka (misalnya `"abc"`), token tersebut tidak dikonsumsi oleh `Scanner` dan tetap berada di buffer. Pada iterasi berikutnya `nextInt()` membaca token yang sama lagi, gagal lagi, dan seterusnya, sehingga loop berjalan tanpa henti.
 **Perbaikan:** panggil `sc.nextLine()` di dalam `catch` untuk membuang sisa input yang salah.
 
----
 
 ## Soal 4 – Penggunaan throw dan throws
-
-### Kode
-
+### Source Code
 ```java
 package Pertemuan11;
 
@@ -243,7 +192,6 @@ public class soal4 {
 ```
 
 ### Output
-
 **Kasus 1 – saldo tidak cukup**
 ```
 Masukkan saldo awal: 50000
@@ -265,8 +213,7 @@ Masukkan jumlah penarikan: 20000
 Penarikan berhasil. Sisa saldo: 30000
 ```
 
-### Penjelasan (Kasus 1)
-
+### Penjelasan:
 Pesan sukses `"Penarikan berhasil..."` **tidak tercetak**. Alurnya:
 
 1. Program meminta dua input: `saldo = 50000` dan `jumlah = 100000`, lalu memanggil `tarikSaldo(50000, 100000)` di dalam blok `try`.
@@ -280,9 +227,7 @@ Pesan sukses `"Penarikan berhasil..."` **tidak tercetak**. Alurnya:
 ---
 
 ## Soal 5 – Multi-catch + Loop + finally
-
-### Kode
-
+### Source Code
 ```java
 package Pertemuan11;
 
@@ -319,7 +264,6 @@ public class soal5 {
 ```
 
 ### Output
-
 ```
 Masukkan bilangan a: abc
 Error: input harus berupa bilangan bulat!
@@ -330,8 +274,7 @@ Hasil 10 / 5 = 2
 --- Proses pengecekan selesai ---
 ```
 
-### Penjelasan
-
+### Penjelasan:
 Pesan `finally` tercetak pada **semua** percobaan, termasuk yang berhasil.
 
 - **Percobaan 1 – input `abc`:** `nextInt()` tidak bisa membaca teks sebagai bilangan bulat sehingga melempar `InputMismatchException`. Blok `catch` mencetak pesan error, lalu `sc.nextLine()` membuang input salah dari buffer. Tanpa langkah ini loop tidak akan pernah berhenti. Blok `finally` mencetak pesan penutup, dan karena `break` belum dieksekusi, `while (true)` mengulang dari awal.
@@ -343,11 +286,22 @@ Setelah keluar dari loop, `sc.close()` menutup `Scanner` dan program selesai.
 ---
 
 ## Kesimpulan
-
 1. `try-catch` memungkinkan program tetap berjalan meskipun terjadi kesalahan saat runtime.
 2. `finally` selalu dijalankan, bahkan ketika ada `break` atau `return`, sehingga cocok untuk membersihkan resource.
 3. Urutan `catch` harus dari yang paling spesifik ke yang paling umum.
 4. Saat membaca input dengan `Scanner`, input yang salah harus dibuang dengan `nextLine()` agar tidak terjadi infinite loop.
 5. `throw` digunakan untuk melempar exception, sedangkan `throws` untuk mendeklarasikan bahwa method dapat melempar exception (wajib untuk *checked exception*).
 
+## Cara Menjalankan
+
+Pastikan JDK sudah terpasang, lalu dari folder induk `Pertemuan11`:
+
+```bash
+# Kompilasi
+javac Pertemuan11/soal1.java
+
+# Menjalankan
+java Pertemuan11.soal1
 ```
+
+Ganti `soal1` dengan `soal3`, `soal4`, atau `soal5` untuk program lainnya. Program juga dapat dijalankan langsung melalui tombol **Run** di VS Code.
